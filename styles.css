@@ -1,1 +1,26 @@
-/*  your css code here. If applicable */
+const sq1 = document.getElementById("square1");
+const sq2 = document.getElementById("square2");
+const sq3 = document.getElementById("square3");
+const squares = document.querySelectorAll(".square");
+
+squares.forEach((ele) => {
+	ele.addEventListener("mouseover", (e) => {
+		const id = e.target.id;
+		if (id === "square1") {
+			sq2.style.backgroundColor = "#6F4E37";
+			sq3.style.backgroundColor = "#6F4E37";
+		} else if (id === "square2") {
+			sq1.style.backgroundColor = "#6F4E37";
+			sq3.style.backgroundColor = "#6F4E37";
+		} else if (id === "square3") {
+			sq1.style.backgroundColor = "#6F4E37";
+			sq2.style.backgroundColor = "#6F4E37";
+		}
+	});
+
+	ele.addEventListener("mouseout", () => {
+		sq1.style.backgroundColor = "#E6E6FA";
+		sq2.style.backgroundColor = "#E6E6FA";
+		sq3.style.backgroundColor = "#E6E6FA";
+	});
+});
